@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analice Borges Araújo · UX/UI Designer</title>
+  <meta name="description" content="Portfólio de Analice Borges Araújo, profissional de Comunicação com foco em UX/UI Design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a12;
+      --bg-2: #11111c;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f2f0f7;
+      --muted: #a09cb3;
+      --violet: #8b5cf6;
+      --pink: #ec4899;
+      --coral: #fb923c;
+      --grad: linear-gradient(120deg, var(--violet), var(--pink) 55%, var(--coral));
+      --radius: 20px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: 'Sora', sans-serif; line-height: 1.15; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 90%); margin: 0 auto; }
+
+    .grad-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* ---------- Fundo com brilhos ---------- */
+    .glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.35;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .glow-1 { width: 520px; height: 520px; background: var(--violet); top: -160px; left: -140px; }
+    .glow-2 { width: 420px; height: 420px; background: var(--pink); top: 30%; right: -160px; opacity: 0.22; }
+    .glow-3 { width: 380px; height: 380px; background: var(--coral); bottom: -180px; left: 20%; opacity: 0.16; }
+
+    /* ---------- Navegação ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(10, 10, 18, 0.65);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .logo { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.15rem; }
+    .logo span { color: var(--pink); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: 0.95rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn-primary {
+      background: var(--grad);
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(236, 72, 153, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(236, 72, 153, 0.4); }
+    .btn-ghost { border: 1px solid var(--border); background: var(--card); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
+    .btn-sm { padding: 0.6rem 1.2rem; font-size: 0.88rem; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: flex;
+      align-items: center;
+      padding: 5rem 0;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 1.8rem;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6.5vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      max-width: 15ch;
+    }
+    .hero .name {
+      display: block;
+      font-size: clamp(1rem, 1.6vw, 1.15rem);
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+    }
+    .hero p.lead {
+      margin-top: 1.6rem;
+      font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+      color: var(--muted);
+      max-width: 56ch;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.4rem; }
+
+    /* ---------- Seções ---------- */
+    section { padding: 6rem 0; }
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 0.9rem;
+    }
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      max-width: 22ch;
+      margin-bottom: 1.2rem;
+    }
+    .section-intro { color: var(--muted); max-width: 60ch; font-size: 1.05rem; }
+
+    /* Sobre */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p { color: var(--muted); font-size: 1.08rem; margin-bottom: 1.2rem; }
+    .about-text p strong { color: var(--text); font-weight: 600; }
+    .highlights { display: grid; gap: 1rem; margin-top: 2rem; }
+    .highlight {
+      display: flex; gap: 1rem; align-items: center;
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      font-size: 0.97rem;
+    }
+    .highlight-icon {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--grad);
+      display: grid; place-items: center;
+      font-size: 1rem;
+    }
+
+    /* Habilidades */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+      margin-top: 3rem;
+    }
+    .skill-card {
+      position: relative;
+      padding: 2rem 1.7rem;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: transform 0.3s, border-color 0.3s;
+      overflow: hidden;
+    }
+    .skill-card::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: var(--grad);
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: -1;
+    }
+    .skill-card:hover { transform: translateY(-4px); border-color: rgba(236, 72, 153, 0.45); }
+    .skill-num {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1.4rem;
+      display: inline-block;
+    }
+    .skill-card h3 { font-size: 1.2rem; margin-bottom: 0.7rem; }
+    .skill-card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Processo */
+    .process {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+      margin-top: 3.5rem;
+      counter-reset: step;
+    }
+    .step {
+      position: relative;
+      padding-top: 2.6rem;
+    }
+    .step::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      position: absolute; top: 0; left: 0;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--pink);
+    }
+    .step::after {
+      content: "";
+      position: absolute; top: 1.6rem; left: 0; right: -1rem;
+      height: 2px;
+      background: var(--grad);
+      opacity: 0.5;
+    }
+    .step:last-child::after { right: 0; }
+    .step h3 { font-size: 1.1rem; margin: 0.6rem 0 0.5rem; }
+    .step p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Projetos */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.4rem;
+      margin-top: 3rem;
+    }
+    .project-card {
+      border-radius: var(--radius);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      background: var(--card);
+      overflow: hidden;
+    }
+    .project-thumb {
+      aspect-ratio: 16 / 10;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-thumb.t1 { background: linear-gradient(135deg, rgba(139,92,246,.35), rgba(236,72,153,.15)); }
+    .project-thumb.t2 { background: linear-gradient(135deg, rgba(236,72,153,.3), rgba(251,146,60,.15)); }
+    .project-thumb.t3 { background: linear-gradient(135deg, rgba(251,146,60,.28), rgba(139,92,246,.18)); }
+    .wire {
+      width: 62%;
+      display: grid;
+      gap: 8px;
+      opacity: 0.55;
+    }
+    .wire span { display: block; height: 10px; border-radius: 6px; background: rgba(255,255,255,0.35); }
+    .wire span:nth-child(1) { width: 45%; height: 14px; }
+    .wire span:nth-child(2) { width: 100%; height: 48px; background: rgba(255,255,255,0.18); }
+    .wire span:nth-child(3) { width: 80%; }
+    .wire span:nth-child(4) { width: 60%; }
+    .badge {
+      position: absolute; top: 1rem; right: 1rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(10, 10, 18, 0.75);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .project-body { padding: 1.5rem 1.6rem 1.8rem; }
+    .project-body h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .project-body p { color: var(--muted); font-size: 0.93rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* Contato */
+    .contact-box {
+      position: relative;
+      border-radius: 28px;
+      padding: clamp(2.5rem, 6vw, 5rem);
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(139,92,246,.22), rgba(236,72,153,.16) 50%, rgba(251,146,60,.14));
+      border: 1px solid rgba(236, 72, 153, 0.3);
+    }
+    .contact-box h2 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+    }
+    .contact-box p { color: var(--muted); max-width: 50ch; margin: 0 auto 2.4rem; font-size: 1.08rem; }
+    .contact-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .email-line { margin-top: 2rem; font-size: 0.95rem; color: var(--muted); }
+    .email-line a { color: var(--text); border-bottom: 1px solid var(--pink); }
+
+    footer {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer .container { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+    /* Animação de entrada */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition: none !important; }
+    }
+
+    /* Responsivo */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .steps { grid-template-columns: 1fr 1fr; row-gap: 2.5rem; }
+      .step::after { right: 0; }
+    }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      section { padding: 4.5rem 0; }
+      .hero { padding: 3.5rem 0 4rem; min-height: auto; }
+      .steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="glow glow-3"></div>
+
+  <header>
+    <nav class="container">
+      <a href="#inicio" class="logo">Analice<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#processo">Processo</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+      </ul>
+      <a href="#contato" class="btn btn-primary btn-sm">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="eyebrow reveal"><span class="dot"></span> Disponível para oportunidades em UX/UI</div>
+        <span class="name reveal">Analice Borges Araújo · UX/UI Designer</span>
+        <h1 class="reveal">Experiências digitais <span class="grad-text">intuitivas</span>, pensadas para quem usa.</h1>
+        <p class="lead reveal">
+          Profissional de Comunicação com foco em UX/UI Design. Uno criatividade, organização da informação e
+          atenção às necessidades dos usuários para criar interfaces claras e funcionais.
+        </p>
+        <div class="hero-actions reveal">
+          <a href="#contato" class="btn btn-primary">Vamos conversar →</a>
+          <a href="https://www.linkedin.com/in/analice-borges-4b3005282/" target="_blank" rel="noopener" class="btn btn-ghost">Ver LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="container about-grid">
+        <div class="reveal">
+          <div class="section-label grad-text">Sobre mim</div>
+          <h2 class="section-title">Da comunicação ao design de experiências.</h2>
+        </div>
+        <div class="about-text reveal">
+          <p>
+            Sou profissional de <strong>Comunicação</strong>, com foco em <strong>UX/UI Design</strong>. Tenho interesse
+            em desenvolver experiências digitais intuitivas e funcionais, unindo criatividade, organização da
+            informação e foco nas necessidades dos usuários.
+          </p>
+          <p>
+            Atualmente, busco uma oportunidade em UX/UI Design para aplicar meus conhecimentos, contribuir com
+            soluções digitais e continuar evoluindo profissionalmente na área.
+          </p>
+          <div class="highlights">
+            <div class="highlight"><div class="highlight-icon">✦</div>Formação em Comunicação: clareza, narrativa e empatia</div>
+            <div class="highlight"><div class="highlight-icon">◎</div>Projetos acadêmicos com foco no usuário</div>
+            <div class="highlight"><div class="highlight-icon">↗</div>Em busca da primeira oportunidade na área</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section id="habilidades">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label grad-text">Habilidades</div>
+          <h2 class="section-title">O que eu trago para o projeto.</h2>
+          <p class="section-intro">Conhecimentos aplicados em projetos acadêmicos, com base em métodos de design centrado no ser humano.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <span class="skill-num grad-text">01</span>
+            <h3>Design Centrado no Usuário (HCD)</h3>
+            <p>Entender pessoas, contextos e dores antes de propor qualquer solução.</p>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-num grad-text">02</span>
+            <h3>Arquitetura da Informação</h3>
+            <p>Organizar conteúdos e fluxos para que cada pessoa encontre o que precisa com facilidade.</p>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-num grad-text">03</span>
+            <h3>Usabilidade</h3>
+            <p>Avaliar interfaces com heurísticas e testes para torná-las mais simples e eficientes.</p>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-num grad-text">04</span>
+            <h3>Prototipação de Interfaces</h3>
+            <p>Transformar ideias em wireframes e protótipos navegáveis para validar soluções.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESSO -->
+    <section class="process" id="processo">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label grad-text">Processo</div>
+          <h2 class="section-title">Como eu penso um projeto.</h2>
+          <p class="section-intro">Um processo iterativo, que começa e termina nas pessoas que vão usar o produto.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <h3>Pesquisar</h3>
+            <p>Ouvir usuários e entender o contexto do problema.</p>
+          </div>
+          <div class="step reveal">
+            <h3>Definir</h3>
+            <p>Sintetizar descobertas em necessidades e objetivos claros.</p>
+          </div>
+          <div class="step reveal">
+            <h3>Idear</h3>
+            <p>Explorar soluções e estruturar a informação.</p>
+          </div>
+          <div class="step reveal">
+            <h3>Prototipar</h3>
+            <p>Dar forma às ideias em wireframes e protótipos.</p>
+          </div>
+          <div class="step reveal">
+            <h3>Testar</h3>
+            <p>Validar com usuários, aprender e refinar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label grad-text">Projetos</div>
+          <h2 class="section-title">Estudos de caso em construção.</h2>
+          <p class="section-intro">Estou preparando estudos de caso detalhados, mostrando o processo do início ao fim. Em breve, por aqui.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-thumb t1">
+              <span class="badge">Em breve</span>
+              <div class="wire"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="project-body">
+              <h3>Estudo de caso 01</h3>
+              <p>Projeto com pesquisa com usuários, definição do problema e protótipo de alta fidelidade.</p>
+              <div class="tags"><span class="tag">Pesquisa</span><span class="tag">UI</span><span class="tag">Protótipo</span></div>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-thumb t2">
+              <span class="badge">Em breve</span>
+              <div class="wire"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="project-body">
+              <h3>Estudo de caso 02</h3>
+              <p>Reorganização da arquitetura da informação e dos fluxos de navegação de um produto digital.</p>
+              <div class="tags"><span class="tag">Arquitetura da informação</span><span class="tag">Fluxos</span></div>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-thumb t3">
+              <span class="badge">Em breve</span>
+              <div class="wire"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="project-body">
+              <h3>Estudo de caso 03</h3>
+              <p>Avaliação de usabilidade com heurísticas e testes, com propostas de melhoria para a interface.</p>
+              <div class="tags"><span class="tag">Usabilidade</span><span class="tag">Testes</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="section-label grad-text">Contato</div>
+          <h2>Vamos criar algo <span class="grad-text">juntos?</span></h2>
+          <p>Estou aberta a oportunidades em UX/UI Design, estágios, projetos e conversas sobre a área.</p>
+          <div class="contact-actions">
+            <a href="mailto:analiceborgesprojetos@gmail.com" class="btn btn-primary">Enviar e-mail</a>
+            <a href="https://www.linkedin.com/in/analice-borges-4b3005282/" target="_blank" rel="noopener" class="btn btn-ghost">Conectar no LinkedIn</a>
+          </div>
+          <div class="email-line">ou escreva para <a href="mailto:analiceborgesprojetos@gmail.com">analiceborgesprojetos@gmail.com</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="ano"></span> Analice Borges Araújo</span>
+      <span>UX/UI Designer</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('ano').textContent = new Date().getFullYear();
+
+    const items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach((el) => io.observe(el));
+    } else {
+      items.forEach((el) => el.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
